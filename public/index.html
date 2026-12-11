@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Guessing Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOBBY VIEW -->
+  <div id="lobby-view" class="lobby-container">
+    <div class="lobby-card">
+      <h1>Live Guessing Arena</h1>
+      <p class="subtitle">Real-time multiplayer trivia chat. Create a room or join with a code.</p>
+
+      <div id="lobby-error" class="error-banner hidden"></div>
+
+      <div class="form-group">
+        <label for="username-input">Your Display Name</label>
+        <input id="username-input" type="text" maxlength="24" placeholder="e.g. Mustapha" />
+      </div>
+
+      <div class="lobby-actions">
+        <button id="create-btn" class="btn btn-primary">Create New Session (Game Master)</button>
+
+        <div class="divider"><span>OR JOIN EXISTING</span></div>
+
+        <div class="join-row">
+          <input id="session-code-input" type="text" maxlength="6" placeholder="ROOM CODE" />
+          <button id="join-btn" class="btn btn-secondary">Join</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT GAME VIEW -->
+  <div id="game-view" class="app-layout hidden">
+    <!-- Sidebar: Players & Live Leaderboard -->
+    <aside class="sidebar">
+      <div class="room-header">
+        <div>
+          <span class="label">SESSION CODE</span>
+          <div class="code-row">
+            <strong id="display-session-code">------</strong>
+            <button id="copy-code-btn" class="btn-mini" title="Copy Code">Copy</button>
+          </div>
+        </div>
+        <span id="player-count-badge" class="badge">0 Players</span>
+      </div>
+
+      <div class="sidebar-section-title">CONNECTED PLAYERS & SCORES</div>
+      <ul id="players-list" class="players-list"></ul>
+
+      <button id="leave-btn" class="btn btn-danger">Leave Session</button>
+    </aside>
+
+    <!-- Main Chat Stream & Controls -->
+    <main class="chat-main">
+      <header class="chat-topbar">
+        <div id="status-indicator" class="status-pill waiting">Waiting for Game Master</div>
+        <div id="timer-display" class="timer-pill hidden">60s</div>
+      </header>
+
+      <!-- Pinned Question / Round Outcome Banner -->
+      <div id="pinned-banner" class="pinned-banner hidden"></div>
+
+      <!-- Chat Feed -->
+      <div id="chat-feed" class="chat-feed"></div>
+
+      <!-- Game Master Question Composer (Visible only to GM during WAITING) -->
+      <form id="gm-form" class="composer gm-composer hidden">
+        <div class="gm-header">
+          <span>👑 You are the <strong>Game Master</strong></span>
+          <span id="gm-requirement-hint" class="hint-text">Need at least 3 players to start</span>
+        </div>
+        <div class="gm-inputs">
+          <input id="question-input" type="text" maxlength="200" placeholder="Enter your riddle or question..." required />
+          <input id="answer-input" type="text" maxlength="80" placeholder="Exact answer..." required />
+          <button id="start-game-btn" type="submit" class="btn btn-primary">Start Round</button>
+        </div>
+      </form>
+
+      <!-- Player Guess Composer (Visible to non-GM players during IN_PROGRESS) -->
+      <form id="guess-form" class="composer guess-composer hidden">
+        <span id="attempts-badge" class="attempts-badge">3 attempts left</span>
+        <input id="guess-input" type="text" maxlength="80" placeholder="Type your guess and press Enter..." autocomplete="off" required />
+        <button id="send-guess-btn" type="submit" class="btn btn-primary">Guess</button>
+      </form>
+
+      <!-- Passive Status Footer (When waiting as non-GM, or watching as GM) -->
+      <div id="passive-footer" class="passive-footer">
+        Waiting for the Game Master to set a question and start the round...
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
